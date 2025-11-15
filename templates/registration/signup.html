@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Sign Up{% endblock %}
+
+{% block content %}
+<section class="auth-form">
+    <h1>Create an Account</h1>
+    <form method="post" novalidate>
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+            <article class="message error">
+                {% for error in form.non_field_errors %}
+                    <p>{{ error }}</p>
+                {% endfor %}
+            </article>
+        {% endif %}
+        <label>
+            Username
+            {{ form.username }}
+            {{ form.username.errors }}
+        </label>
+        <label>
+            Password
+            {{ form.password1 }}
+            {{ form.password1.errors }}
+        </label>
+        <label>
+            Confirm Password
+            {{ form.password2 }}
+            {{ form.password2.errors }}
+        </label>
+        <button type="submit">Create Account</button>
+    </form>
+    <p class="auth-switch">
+        Already have an account? <a href="{% url 'login' %}">Log in</a>.
+    </p>
+</section>
+{% endblock %}
+

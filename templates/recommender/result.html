@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% load humanize %}
+
+{% block title %}Your Recommendation{% endblock %}
+
+{% block content %}
+<section>
+    <h1>Recommended Career Path</h1>
+    <article>
+        <header>
+            <h2>{{ recommendation.recommended_career }}</h2>
+            <p class="confidence">Confidence: {{ recommendation.confidence }}%</p>
+        </header>
+        <p>{{ recommendation.explanation }}</p>
+        {% if career_obj %}
+        <section class="role-overview">
+            <h3>Role Overview</h3>
+            <p>{{ career_obj.short_description }}</p>
+            <div class="facts">
+                <span class="salary">{{ career_obj.salary_range_inr }}</span>
+                {% if career_obj.education_path %}<span class="education">{{ career_obj.education_path }}</span>{% endif %}
+                {% if career_obj.resources_link %}<a class="secondary" href="{{ career_obj.resources_link }}" target="_blank" rel="noopener">Learn more</a>{% endif %}
+            </div>
+            <div class="growth">
+                <small>{{ career_obj.growth_outlook }}</small>
+                <progress value="{{ career_obj.growth_index }}" max="100"></progress>
+            </div>
+            <div class="fit-meter">
+                <small>Skill match</small>
+                <progress value="{{ fit_score|default:0 }}" max="100"></progress>
+            </div>
+            <div class="details-grid">
+                <article>
+                    <h4>Core Skills</h4>
+                    <ul class="badge-list">
+                        {% for skill in career_obj.skills_list %}
+                            <li>{% if skill|lower in matched_skills %}✓ {{ skill }}{% else %}{{ skill }}{% endif %}</li>
+                        {% endfor %}
+                    </ul>
+                </article>
+                <article>
+                    <h4>Focus Industries</h4>
+                    <ul class="badge-list neutral">
+                        {% for industry in career_industries %}
+                            <li>{{ industry }}</li>
+                        {% endfor %}
+                    </ul>
+                </article>
+            </div>
+        </section>
+        {% endif %}
+        <div class="fit-reasons">
+            <h3>Why this fits you</h3>
+            <ul>
+                {% for skill in recommendation.feature_snapshot.technical_skills|slice:":4" %}
+                    <li>Leverages your skill in {{ skill }}</li>
+                {% endfor %}
+                {% for interest in recommendation.feature_snapshot.interests|slice:":3" %}
+                    <li>Aligns with your interest in {{ interest }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </article>
+    <p>
+        <a href="{% url 'recommender:home' %}" role="button">Evaluate Another Profile</a>
+    </p>
+</section>
+
+<section>
+    <h2>Top Matches</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Career</th>
+                <th>Confidence</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in alternatives %}
+                <tr {% if forloop.first %}class="highlight"{% endif %}>
+                    <td>{{ item.career }}</td>
+                    <td>{{ item.confidence }}%</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+
+<section>
+    <h2>Profile Snapshot</h2>
+    <div class="grid">
+        <article>
+            <h3>Academic Performance</h3>
+            <ul>
+                <li>GPA: {{ recommendation.feature_snapshot.gpa }}</li>
+                <li>Math Score: {{ recommendation.feature_snapshot.math_score }}</li>
+                <li>Science Score: {{ recommendation.feature_snapshot.science_score }}</li>
+                <li>English Score: {{ recommendation.feature_snapshot.english_score }}</li>
+            </ul>
+        </article>
+        <article>
+            <h3>Preferences</h3>
+            <ul>
+                <li>Education Level: {{ recommendation.feature_snapshot.education_level|title }}</li>
+                <li>UG Course: {{ recommendation.feature_snapshot.ug_course }}</li>
+                <li>Preferred Work Mode: {{ recommendation.feature_snapshot.preferred_work_environment|title }}</li>
+                <li>Salary Expectation: ₹{{ recommendation.feature_snapshot.salary_expectation|intcomma }}</li>
+            </ul>
+        </article>
+        <article>
+            <h3>Skills & Interests</h3>
+            <ul>
+                <li>Technical: {{ recommendation.feature_snapshot.technical_skills|join:", " }}</li>
+                <li>Soft: {{ recommendation.feature_snapshot.soft_skills|join:", " }}</li>
+                <li>Interests: {{ recommendation.feature_snapshot.interests|join:", " }}</li>
+            </ul>
+        </article>
+    </div>
+</section>
+{% endblock %}
+

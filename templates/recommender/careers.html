@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+
+{% block title %}Career Library{% endblock %}
+
+{% block content %}
+<section class="careers-hero">
+    <h1>Career Library</h1>
+    <p>Browse curated career pathways with insights on skills, salary trends, and growth outlook to match your ambitions.</p>
+</section>
+
+<section class="careers-list">
+    {% if careers %}
+        <div class="career-grid expanded">
+            {% for career in careers %}
+                <article class="career-card large" id="{{ career.title|slugify }}">
+                    <header>
+                        <h2>{{ career.title }}</h2>
+                        <p class="career-growth">{{ career.growth_outlook }}</p>
+                        <progress value="{{ career.growth_index }}" max="100"></progress>
+                    </header>
+                    <p class="career-description">{{ career.short_description }}</p>
+                    <div class="career-details">
+                        <div>
+                            <h3>Core Skills</h3>
+                            <ul class="badge-list">
+                                {% for skill in career.skills_list %}
+                                    <li>{{ skill }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                        <div>
+                            <h3>Focus Industries</h3>
+                            <ul class="badge-list neutral">
+                                {% for industry in career.industries_list %}
+                                    <li>{{ industry }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                    <footer class="career-footer">
+                        <span class="salary">₹{{ career.salary_range_inr }}</span>
+                        {% if career.education_path %}
+                            <span class="education">{{ career.education_path }}</span>
+                        {% endif %}
+                        {% if career.resources_link %}
+                            <a class="secondary" href="{{ career.resources_link }}" target="_blank" rel="noopener">Learn more</a>
+                        {% endif %}
+                    </footer>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <article class="cta alt">
+            <h2>Career insights are coming soon</h2>
+            <p>We are curating the latest pathways. Check back shortly or generate a personalised recommendation now.</p>
+            <div class="cta-actions">
+                <a class="contrast" href="{% url 'recommender:home' %}#profile-form">Start Assessment</a>
+            </div>
+        </article>
+    {% endif %}
+</section>
+
+{% if show_form and careers %}
+<section id="profile-form" class="form-section compact">
+    <h2>Ready to see your best-fit role?</h2>
+    <p class="form-subtitle">Complete the quick assessment to get a personalised recommendation based on your profile.</p>
+    <form method="post" novalidate>
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+            <article class="message error">
+                {% for error in form.non_field_errors %}
+                    <p>{{ error }}</p>
+                {% endfor %}
+            </article>
+        {% endif %}
+        <div class="grid">
+            <label>
+                Name
+                {{ form.full_name }}
+                {{ form.full_name.errors }}
+            </label>
+            <label>
+                Age
+                {{ form.age }}
+                {{ form.age.errors }}
+            </label>
+        </div>
+        <div class="grid">
+            <label>
+                Education Level
+                {{ form.education_level }}
+                {{ form.education_level.errors }}
+            </label>
+            <label>
+                Undergraduate Course
+                {{ form.ug_course }}
+                {{ form.ug_course.errors }}
+            </label>
+            <label>
+                Preferred Work Environment
+                {{ form.preferred_work_environment }}
+                {{ form.preferred_work_environment.errors }}
+            </label>
+        </div>
+        <div class="grid">
+            <label>
+                GPA
+                {{ form.gpa }}
+                {{ form.gpa.errors }}
+            </label>
+            <label>
+                Math Score
+                {{ form.math_score }}
+                {{ form.math_score.errors }}
+            </label>
+            <label>
+                Science Score
+                {{ form.science_score }}
+                {{ form.science_score.errors }}
+            </label>
+            <label>
+                English Score
+                {{ form.english_score }}
+                {{ form.english_score.errors }}
+            </label>
+        </div>
+        <label>
+            Technical Skills
+            {{ form.technical_skills }}
+            {{ form.technical_skills.errors }}
+            <small>{{ form.fields.technical_skills.help_text }}</small>
+        </label>
+        <label>
+            Soft Skills
+            {{ form.soft_skills }}
+            {{ form.soft_skills.errors }}
+            <small>{{ form.fields.soft_skills.help_text }}</small>
+        </label>
+        <label>
+            Interests
+            {{ form.interests }}
+            {{ form.interests.errors }}
+            <small>{{ form.fields.interests.help_text }}</small>
+        </label>
+        <label>
+            Salary Expectation (INR)
+            {{ form.salary_expectation }}
+            {{ form.salary_expectation.errors }}
+        </label>
+        <button type="submit">Generate Recommendation</button>
+    </form>
+</section>
+{% elif careers %}
+<section class="form-section compact">
+    <article class="cta alt">
+        <h2>Want a personalised shortlist?</h2>
+        <p>Sign in to evaluate your profile and receive tailored recommendations alongside this career library.</p>
+        <div class="cta-actions">
+            <a class="contrast" href="{% url 'login' %}?next={% url 'recommender:career-list' %}">Log In</a>
+            <a href="{% url 'recommender:signup' %}">Create Account</a>
+        </div>
+    </article>
+</section>
+{% endif %}
+{% endblock %}
+

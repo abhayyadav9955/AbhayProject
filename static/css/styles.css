@@ -1,0 +1,324 @@
+:root {
+    --highlight-color: #2d6cdf;
+}
+
+main.container {
+    padding-bottom: 3rem;
+}
+
+.confidence {
+    font-weight: 600;
+    color: var(--highlight-color);
+}
+
+table .highlight {
+    background-color: rgba(45, 108, 223, 0.1);
+    font-weight: 600;
+}
+
+.messages {
+    margin-bottom: 1.5rem;
+}
+
+.messages .message {
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+}
+
+.messages .message.success {
+    background-color: rgba(0, 128, 0, 0.1);
+}
+
+.messages .message.error {
+    background-color: rgba(255, 0, 0, 0.1);
+}
+
+.auth-form {
+    max-width: 28rem;
+    margin: 0 auto 2rem;
+}
+
+.auth-form form label {
+    display: block;
+}
+
+.auth-switch {
+    text-align: center;
+}
+
+.hero {
+    background: linear-gradient(135deg, rgba(45, 108, 223, 0.12), rgba(45, 108, 223, 0.02));
+    border-radius: 1.5rem;
+    padding: 3rem;
+    margin-bottom: 2.5rem;
+}
+
+.hero-content {
+    max-width: 48rem;
+}
+
+.hero h1 {
+    font-size: clamp(2.2rem, 4vw, 2.8rem);
+    margin-bottom: 1rem;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin: 1.5rem 0;
+}
+
+.hero-actions a {
+    min-width: 10rem;
+    text-align: center;
+}
+
+.hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    font-weight: 500;
+}
+
+.hero-stats strong {
+    display: block;
+    font-size: 1.25rem;
+    color: var(--highlight-color);
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.feature-card {
+    padding: 1.75rem;
+    border-radius: 1rem;
+    background-color: rgba(45, 108, 223, 0.05);
+    border: 1px solid rgba(45, 108, 223, 0.1);
+}
+
+.feature-card h2 {
+    margin-bottom: 0.75rem;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    gap: 1rem;
+}
+
+.career-showcase {
+    margin-bottom: 3rem;
+}
+
+.career-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    gap: 1.5rem;
+}
+
+.career-grid.expanded {
+    grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr));
+}
+
+.career-card {
+    padding: 1.75rem;
+    border-radius: 1rem;
+    border: 1px solid rgba(45, 108, 223, 0.1);
+    background-color: #ffffff;
+    box-shadow: 0 14px 30px -24px rgba(45, 108, 223, 0.6);
+}
+
+.career-card.large {
+    padding: 2rem;
+}
+
+.career-card h3,
+.career-card h2 {
+    margin-bottom: 0.75rem;
+}
+
+.career-card .career-meta,
+.career-footer {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+}
+
+.salary {
+    font-weight: 600;
+    color: var(--highlight-color);
+}
+
+.career-meta .growth,
+.career-growth {
+    background-color: rgba(45, 108, 223, 0.12);
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+}
+
+.card-actions {
+    margin-top: 1.25rem;
+}
+
+.education {
+    font-size: 0.9rem;
+    color: #303446;
+}
+
+.badge-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 0.75rem 0 0;
+}
+
+.badge-list li {
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    background-color: rgba(45, 108, 223, 0.1);
+    font-size: 0.85rem;
+}
+
+.badge-list.neutral li {
+    background-color: rgba(48, 52, 70, 0.1);
+}
+
+.careers-hero {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.careers-hero h1 {
+    margin-bottom: 0.75rem;
+}
+
+.career-description {
+    margin-bottom: 1.25rem;
+}
+
+.career-details {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+}
+
+.workflow {
+    margin-bottom: 3rem;
+    text-align: center;
+}
+
+.workflow h2 {
+    margin-bottom: 2rem;
+}
+
+.workflow-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 1.5rem;
+}
+
+.workflow-steps article {
+    padding: 1.5rem;
+    border-radius: 1rem;
+    background-color: rgba(45, 108, 223, 0.05);
+}
+
+.form-section {
+    margin-bottom: 3rem;
+}
+
+.form-section.compact {
+    max-width: 36rem;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+}
+
+.form-section.compact form {
+    text-align: left;
+}
+
+.form-section h2 {
+    margin-bottom: 0.5rem;
+}
+
+.form-subtitle {
+    margin-bottom: 1.5rem;
+    color: #4c4f69;
+}
+
+.cta {
+    padding: 2rem;
+    text-align: center;
+    border-radius: 1rem;
+    background-color: rgba(45, 108, 223, 0.08);
+}
+
+.cta.alt {
+    background-color: rgba(45, 108, 223, 0.05);
+}
+
+.cta-actions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.testimonial {
+    text-align: center;
+    padding: 2.5rem 2rem;
+    border-radius: 1.25rem;
+    background-color: rgba(45, 108, 223, 0.06);
+    font-style: italic;
+}
+
+.testimonial blockquote {
+    margin: 0 0 1rem;
+    font-size: 1.1rem;
+}
+
+.testimonial cite {
+    font-style: normal;
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    .hero {
+        padding: 2rem;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-actions a {
+        width: 100%;
+    }
+
+    .section-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .career-card {
+        padding: 1.5rem;
+    }
+}
+

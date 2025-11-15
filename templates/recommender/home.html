@@ -1,0 +1,195 @@
+{% extends "base.html" %}
+
+{% block title %}Career Path Recommender{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <h1>Chart the smartest path to your dream career.</h1>
+        <p>Blend your strengths, passions, and academic story into a personalised roadmap built by our AI-driven decision engine.</p>
+        <div class="hero-actions">
+            {% if show_form %}
+                <a class="contrast" href="#profile-form">Start Assessment</a>
+            {% else %}
+                <a class="contrast" href="{% url 'login' %}">Log In</a>
+                <a href="{% url 'recommender:signup' %}">Create Account</a>
+            {% endif %}
+        </div>
+        <ul class="hero-stats">
+            <li><strong>2k+</strong> learner journeys analysed</li>
+            <li><strong>12+</strong> career domains supported</li>
+            <li><strong>92%</strong> satisfaction with guidance</li>
+        </ul>
+    </div>
+</section>
+
+<section class="feature-grid">
+    <article class="feature-card">
+        <h2>Personalised Insights</h2>
+        <p>Match your profile against real-world outcomes to surface roles aligned with your skills and ambitions.</p>
+    </article>
+    <article class="feature-card">
+        <h2>Up-to-date Intelligence</h2>
+        <p>Stay ahead with dynamic trends, salary expectations, and skill gaps tailored to your interest areas.</p>
+    </article>
+    <article class="feature-card">
+        <h2>Actionable Roadmap</h2>
+        <p>Receive practical recommendations, complementary skill suggestions, and next steps to get job-ready faster.</p>
+    </article>
+</section>
+
+{% if featured_careers %}
+<section class="career-showcase">
+    <div class="section-heading">
+        <h2>Explore Emerging Career Paths</h2>
+        <a class="secondary" href="{% url 'recommender:career-list' %}">View all careers</a>
+    </div>
+    <div class="career-grid">
+        {% for career in featured_careers %}
+            <article class="career-card">
+                <h3>{{ career.title }}</h3>
+                <p>{{ career.short_description|truncatechars:150 }}</p>
+                <ul class="badge-list">
+                    {% for skill in career.skills_list|slice:":3" %}
+                        <li>{{ skill }}</li>
+                    {% endfor %}
+                </ul>
+                <div class="career-meta">
+                    <span class="salary">₹{{ career.salary_range_inr }}</span>
+                    <span class="growth">{{ career.growth_outlook }}</span>
+                </div>
+                <div class="card-actions">
+                    <a class="secondary" href="{% url 'recommender:career-list' %}#{{ career.title|slugify }}">Learn more</a>
+                </div>
+            </article>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<section class="workflow">
+    <h2>How It Works</h2>
+    <div class="workflow-steps">
+        <article>
+            <h3>1. Share Your Profile</h3>
+            <p>Tell us about your academics, skills, and interests through a guided questionnaire.</p>
+        </article>
+        <article>
+            <h3>2. AI-Powered Mapping</h3>
+            <p>Our decision tree model benchmarks your data against a curated dataset of successful trajectories.</p>
+        </article>
+        <article>
+            <h3>3. Explore Your Path</h3>
+            <p>Review top-matching careers with confidence scores, insights, and supporting analytics.</p>
+        </article>
+    </div>
+</section>
+
+<section id="profile-form" class="form-section">
+    {% if show_form %}
+        <h2>Tell us about yourself</h2>
+        <p class="form-subtitle">Complete the details below and receive your tailored recommendation instantly.</p>
+        <form method="post" novalidate>
+            {% csrf_token %}
+            {% if form.non_field_errors %}
+                <article class="message error">
+                    {% for error in form.non_field_errors %}
+                        <p>{{ error }}</p>
+                    {% endfor %}
+                </article>
+            {% endif %}
+            <div class="grid">
+                <label>
+                    Name
+                    {{ form.full_name }}
+                    {{ form.full_name.errors }}
+                </label>
+                <label>
+                    Age
+                    {{ form.age }}
+                    {{ form.age.errors }}
+                </label>
+                <label>
+                    Education Level
+                    {{ form.education_level }}
+                    {{ form.education_level.errors }}
+                </label>
+                <label>
+                    Preferred Work Environment
+                    {{ form.preferred_work_environment }}
+                    {{ form.preferred_work_environment.errors }}
+                </label>
+            </div>
+
+            <div class="grid">
+                <label>
+                    GPA
+                    {{ form.gpa }}
+                    {{ form.gpa.errors }}
+                </label>
+                <label>
+                    Math Score
+                    {{ form.math_score }}
+                    {{ form.math_score.errors }}
+                </label>
+                <label>
+                    Science Score
+                    {{ form.science_score }}
+                    {{ form.science_score.errors }}
+                </label>
+                <label>
+                    English Score
+                    {{ form.english_score }}
+                    {{ form.english_score.errors }}
+                </label>
+            </div>
+
+            <label>
+                Technical Skills
+                {{ form.technical_skills }}
+                {{ form.technical_skills.errors }}
+                <small>{{ form.fields.technical_skills.help_text }}</small>
+            </label>
+
+            <label>
+                Soft Skills
+                {{ form.soft_skills }}
+                {{ form.soft_skills.errors }}
+                <small>{{ form.fields.soft_skills.help_text }}</small>
+            </label>
+
+            <label>
+                Interests
+                {{ form.interests }}
+                {{ form.interests.errors }}
+                <small>{{ form.fields.interests.help_text }}</small>
+            </label>
+
+            <label>
+                Salary Expectation (INR)
+                {{ form.salary_expectation }}
+                {{ form.salary_expectation.errors }}
+            </label>
+
+            <button type="submit">Generate Recommendation</button>
+        </form>
+    {% else %}
+        <article class="cta alt">
+            <h2>Ready to explore your personalised career roadmap?</h2>
+            <p>Log in or create a free account to access tailored recommendations and save your progress.</p>
+            <div class="cta-actions">
+                <a class="contrast" href="{% url 'login' %}">Log In</a>
+                <a href="{% url 'recommender:signup' %}">Sign Up</a>
+            </div>
+        </article>
+    {% endif %}
+</section>
+
+<section class="testimonial">
+    <blockquote>
+        “The recommendations helped me connect my fascination for analytics with real career paths I had never considered. The confidence score gave me clarity on where to double down.”
+    </blockquote>
+    <cite>— Anika Sharma, Data Science Graduate</cite>
+</section>
+{% endblock %}
+

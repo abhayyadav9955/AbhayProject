@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Career Path Recommender{% endblock %}</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <header class="container">
+        <nav>
+            <ul>
+                <li><a href="{% url 'recommender:home' %}"><strong>Career Path Recommender</strong></a></li>
+            </ul>
+            <ul>
+                <li><a href="{% url 'recommender:home' %}">Home</a></li>
+                <li><a href="{% url 'recommender:career-list' %}">Careers</a></li>
+                {% if request.user.is_authenticated %}
+                    <li><span>Hello, {{ request.user.first_name|default:request.user.username }}</span></li>
+                    <li><a href="{% url 'logout' %}">Logout</a></li>
+                {% else %}
+                    <li><a href="{% url 'login' %}">Log in</a></li>
+                    <li><a href="{% url 'recommender:signup' %}">Sign up</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+    </header>
+    <main class="container">
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <article class="message {{ message.tags }}">
+                        {{ message }}
+                    </article>
+                {% endfor %}
+            </div>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="container">
+        <small>&copy; {% now "Y" %} Career Path Recommender. All rights reserved.</small>
+    </footer>
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>
+
